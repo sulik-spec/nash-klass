@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>Наш класс — 8 «В»</title>
+<style>
+:root{--bg:#0b1020;--glass:rgba(255,255,255,.085);--line:rgba(255,255,255,.16);--text:#f4f7ff;--muted:#aab5ca;--accent:#9b8cff;--cyan:#73d9e8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 15% 15%,#27335b 0,transparent 35%),radial-gradient(circle at 85% 70%,#25475a 0,transparent 32%),linear-gradient(135deg,#090d18,#151b2d 55%,#0b1320);background-attachment:fixed}
+button,input{font:inherit}.hidden{display:none!important}.wrap{max-width:980px;margin:auto;padding:22px 16px 44px}.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 18px 55px #0005;border-radius:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{font-weight:850;letter-spacing:.3px;font-size:20px}.sub{color:var(--muted);font-size:13px;margin-top:3px}.pill,.btn{border:1px solid var(--line);background:#ffffff12;color:var(--text);padding:10px 14px;border-radius:14px;cursor:pointer}.btn.primary{background:linear-gradient(120deg,#8274ef,#4aaec2);border:0;color:white;font-weight:700}.btn.danger{background:#e65d6b22;border-color:#e65d6b77}.tabs{display:flex;gap:8px;margin:12px 0 16px}.tabs button{flex:1}.tabs .active{background:#a18fff30;border-color:#b9adff88}.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:none}}h1{font-size:clamp(25px,5vw,36px);margin:0 0 8px}h2{font-size:20px;margin:0 0 14px}.muted{color:var(--muted)}.section{padding:20px;margin-bottom:14px}.daygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.day{padding:14px;border:1px solid var(--line);background:#ffffff08;border-radius:17px}.day h3{margin:0 0 9px;font-size:16px}.lesson{display:flex;gap:10px;padding:5px 0;color:#e8edfb;font-size:14px}.num{color:var(--cyan);font-weight:800;min-width:18px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--cyan)}.note{font-size:13px;color:var(--muted);line-height:1.5}.chatbox{height:min(55vh,470px);overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.msg{padding:11px 13px;background:#ffffff10;border:1px solid var(--line);border-radius:16px;max-width:88%;align-self:flex-start;overflow-wrap:anywhere}.msg.mine{align-self:flex-end;background:#8274ef30}.msg strong{display:block;font-size:12px;color:#c9c0ff;margin-bottom:4px}.chatform{display:flex;gap:8px;margin-top:12px}.field{width:100%;padding:13px 14px;color:var(--text);background:#080d19aa;border:1px solid var(--line);border-radius:14px;outline:none}.field::placeholder{color:#8793aa}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.adminlist{display:grid;gap:8px}.userrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px}.footer{text-align:center;color:#8390a9;font-size:12px;margin-top:18px}.login{max-width:430px;margin:10vh auto;padding:24px}.login .field{margin:7px 0}.login h1{font-size:27px}.warn{padding:12px;border-radius:14px;background:#f0b84a18;border:1px solid #f0b84a55;color:#f5d99a;font-size:13px;line-height:1.5;margin:12px 0}
+@media(max-width:520px){.wrap{padding:16px 12px 32px}.section{padding:15px}.top{align-items:flex-start}.brand{font-size:18px}.chatform{flex-wrap:wrap}.chatform .btn{width:100%}}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="wrap">
+  <div class="glass login">
+    <div class="brand">✦ НАШ КЛАСС · 8 «В»</div>
+    <p class="muted">Введи имя, чтобы войти на сайт класса.</p>
+    <input id="nameInput" class="field" maxlength="30" placeholder="Имя">
+    <input id="surnameInput" class="field" maxlength="40" placeholder="Фамилия">
+    <button class="btn primary" style="width:100%;margin-top:10px" onclick="enterSite()">Войти</button>
+    <p class="note">Для безопасности не указывай здесь телефон, адрес или другие личные данные.</p>
+  </div>
+</div>
+
+<div id="app" class="wrap hidden">
+  <header class="top">
+    <div><div class="brand">✦ НАШ КЛАСС · 8 «В»</div><div class="sub" id="welcome">Привет!</div></div>
+    <button class="pill" onclick="logout()">Выйти</button>
+  </header>
+  <nav class="tabs">
+    <button id="homeTab" class="btn active" onclick="showPage('home')">⌂ Главная</button>
+    <button id="chatTab" class="btn" onclick="showPage('chat')">☷ Чат</button>
+  </nav>
+
+  <main id="homePage" class="page active">
+    <section class="glass section">
+      <h1>Расписание</h1><p class="muted">Уроки 8 «В» · с понедельника по пятницу</p>
+      <div class="daygrid" id="schedule"></div>
+    </section>
+    <section class="glass section">
+      <h2>🔔 Расписание звонков</h2>
+      <div class="tablewrap"><table><thead><tr><th>Урок</th><th>Время</th></tr></thead><tbody id="bells"></tbody></table></div>
+      <p class="note">Черновой вариант рассчитан на уроки по 40 минут, перемены 5 минут и по 10 минут после 3-го и 6-го уроков. Он заканчивается в 13:20, а не в указанные 13:25 — время нужно уточнить.</p>
+    </section>
+    <section class="glass section">
+      <h2>📝 Домашние задания</h2>
+      <p class="muted">Раздел можно заполнить позже. Пока здесь нет общих заданий.</p>
+    </section>
+    <section class="glass section">
+      <h2>🛡️ Администрирование</h2>
+      <p class="muted">Вход для модератора и инструменты управления чатом.</p>
+      <button class="btn" onclick="document.getElementById('adminLogin').classList.toggle('hidden')">Открыть админ-вход</button>
+      <div id="adminLogin" class="hidden" style="margin-top:12px">
+        <input id="adminCode" class="field" type="password" inputmode="numeric" placeholder="Пароль администратора">
+        <button class="btn primary" style="margin-top:8px" onclick="adminEnter()">Войти как администратор</button>
+      </div>
+      <div id="adminPanel" class="hidden" style="margin-top:16px">
+        <h2>Управление участниками</h2>
+        <p class="note">Демо-режим: ограничения сохраняются только в этом браузере.</p>
+        <div id="adminUsers" class="adminlist"></div>
+      </div>
+    </section>
+  </main>
+
+  <main id="chatPage" class="page">
+    <section class="glass section">
+      <h1>Чат 8 «В»</h1><p class="muted">Общение класса</p>
+      <div id="chatMessages" class="chatbox"></div>
+      <form class="chatform" onsubmit="sendMessage(event)">
+        <input id="messageInput" class="field" maxlength="500" placeholder="Написать сообщение…" autocomplete="off">
+        <button class="btn primary">Отправить</button>
+      </form>
+      <p class="note" style="margin-top:12px">Сейчас это локальный демонстрационный чат: сообщения видны только в этом браузере. Для общего чата по ссылке потребуется подключить общую базу данных и серверную проверку модераторов.</p>
+    </section>
+  </main>
+  <div class="footer">Сделано для 8 «В» · Стеклянный режим</div>
+</div>
+
+<script>
+const days = {
+"Понедельник":["Р.в","История","Алгебра","Химия","Английский язык","Биология","ИКТ"],
+"Вторник":["Русский","Алгебра","Музыка","Геометрия","Физра","Физика","Родной"],
+"Среда":["Алгебра","История","Физра","Биология","Английский язык","Русский","Химия"],
+"Четверг":["Россия","Русский","Литер","История","Английский язык","География","Алгебра"],
+"Пятница":["ОБЖ","География","Родной","Русский","Технология","Геометрия","Физика"]
+};
+const bellTimes=["08:00–08:40","08:45–09:25","09:30–10:10","10:20–11:00","11:05–11:45","11:50–12:30","12:40–13:20"];
+const ADMIN_PASSWORD="7576"; // ВНИМАНИЕ: пароль виден в исходном коде. Это только демонстрация, не настоящая защита.
+let currentUser="",isAdmin=false;
+let messages=JSON.parse(localStorage.getItem("nv_messages")||"[]");
+let users=JSON.parse(localStorage.getItem("nv_users")||"[]");
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderSchedule(){
+ const root=document.getElementById("schedule");
+ root.innerHTML=Object.entries(days).map(([day,lessons])=>`<div class="day"><h3>${day}</h3>${lessons.map((x,i)=>`<div class="lesson"><span class="num">${i+1}.</span><span>${safe(x)}</span></div>`).join("")}</div>`).join("");
+ document.getElementById("bells").innerHTML=bellTimes.map((t,i)=>`<tr><td>${i+1}</td><td>${t}</td></tr>`).join("");
+}
+function enterSite(){
+ const n=document.getElementById("nameInput").value.trim(),s=document.getElementById("surnameInput").value.trim();
+ if(!n||!s){alert("Введи имя и фамилию.");return;}
+ currentUser=(n+" "+s).slice(0,70);
+ if(!users.some(u=>u.name===currentUser)){users.push({name:currentUser,muted:false,banned:false});saveUsers();}
+ const u=users.find(u=>u.name===currentUser);
+ if(u?.banned){alert("Доступ к чату ограничен администратором.");return;}
+ document.getElementById("loginScreen").classList.add("hidden");document.getElementById("app").classList.remove("hidden");
+ document.getElementById("welcome").textContent="Привет, "+currentUser+"!";
+ renderMessages();renderAdmin();
+}
+function logout(){currentUser="";isAdmin=false;document.getElementById("app").classList.add("hidden");document.getElementById("loginScreen").classList.remove("hidden");}
+function showPage(p){
+ document.getElementById("homePage").classList.toggle("active",p==="home");document.getElementById("chatPage").classList.toggle("active",p==="chat");
+ document.getElementById("homeTab").classList.toggle("active",p==="home");document.getElementById("chatTab").classList.toggle("active",p==="chat");
+}
+function sendMessage(e){
+ e.preventDefault();const input=document.getElementById("messageInput"),body=input.value.trim();if(!body)return;
+ const u=users.find(x=>x.name===currentUser);if(u?.muted){alert("У тебя временно отключена отправка сообщений.");return;}if(u?.banned){alert("Доступ к чату ограничен.");return;}
+ messages.push({name:currentUser,text:body,time:Date.now()});messages=messages.slice(-250);localStorage.setItem("nv_messages",JSON.stringify(messages));input.value="";renderMessages();
+}
+function renderMessages(){
+ const box=document.getElementById("chatMessages");box.innerHTML=messages.map(m=>`<div class="msg ${m.name===currentUser?"mine":""}"><strong>${safe(m.name)}</strong>${safe(m.text)}</div>`).join("");
+ box.scrollTop=box.scrollHeight;
+}
+function adminEnter(){
+ if(document.getElementById("adminCode").value!==ADMIN_PASSWORD){alert("Неверный пароль.");return;}
+ isAdmin=true;document.getElementById("adminPanel").classList.remove("hidden");renderAdmin();
+}
+function saveUsers(){localStorage.setItem("nv_users",JSON.stringify(users));}
+function renderAdmin(){
+ const box=document.getElementById("adminUsers");if(!box)return;
+ if(!isAdmin){box.innerHTML="";return;}
+ box.innerHTML=users.map((u,i)=>`<div class="userrow"><span>${safe(u.name)}<br><small class="muted">${u.muted?"Мут":u.banned?"Бан":"Без ограничений"}</small></span><span class="row"><button class="btn" onclick="toggleMute(${i})">${u.muted?"Снять мут":"Мут"}</button><button class="btn danger" onclick="toggleBan(${i})">${u.banned?"Разбан":"Бан"}</button></span></div>`).join("")||"<p class='muted'>Пока нет участников.</p>";
+}
+function toggleMute(i){users[i].muted=!users[i].muted;saveUsers();renderAdmin();}
+function toggleBan(i){users[i].banned=!users[i].banned;saveUsers();renderAdmin();}
+let touchX=0;
+document.addEventListener("touchstart",e=>{touchX=e.changedTouches[0].screenX},{passive:true});
+document.addEventListener("touchend",e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>75){const chat=document.getElementById("chatPage").classList.contains("active");showPage(dx<0?"chat":"home");}},{passive:true});
+renderSchedule();
+</script>
+</body>
+</html>
