@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Наш класс</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f33;--panel2:#1a2a43;--text:#eef4ff;--muted:#9aabc4;--accent:#70a7ff;--line:#263954;--green:#73d6ae}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#172b49 0,#0b1220 48%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:22px 15px 90px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#3679db,#7b61d8);display:grid;place-items:center;font-size:23px}
+h1{font-size:22px;margin:0} .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.pill{font-size:12px;color:var(--green);border:1px solid #285c50;background:#14352f;padding:6px 10px;border-radius:99px}
+.hero{padding:21px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#192e4c,#17233a);margin-bottom:17px}
+.hero small{color:#b4c8e8}.hero h2{font-size:25px;margin:8px 0}.hero p{margin:0;color:#b5c5dc;font-size:14px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0}
+button,.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:13px;padding:12px 9px;font:inherit;cursor:pointer}
+.tab.active{background:#244779;border-color:#4d8de5}
+.section{display:none}.section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:11px 0}
+.card h3{margin:0 0 12px;font-size:17px}.muted{color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lesson{display:grid;grid-template-columns:65px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.lesson:first-of-type{border-top:0}.time{font-size:13px;color:#a9c5ed;font-weight:650}.room{font-size:12px;color:var(--muted)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0}
+.task input{width:18px;height:18px;accent-color:#70a7ff;margin-top:2px}.task.done .tasktext{text-decoration:line-through;color:var(--muted)}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:#0d1728;color:var(--text);font:inherit;margin:5px 0 11px}
+label{font-size:13px;color:#b8c8df}.primary{background:#3979d4;border-color:#5794ed;font-weight:650}.smallbtn{padding:8px 11px;font-size:13px}.danger{border-color:#75404a;color:#ffb5bd}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hint{font-size:12px;color:var(--muted);line-height:1.5}
+footer{text-align:center;color:#71839e;font-size:12px;padding:25px 0}
+@media(max-width:420px){.nav button{font-size:13px;padding:11px 5px}.lesson{grid-template-columns:58px 1fr}.lesson .room{grid-column:2}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">🏫</div><div><h1>Наш класс</h1><div class="sub">Всё школьное — в одном месте</div></div></div>
+ <span class="pill">● онлайн-макет</span>
+</header>
+<section class="hero"><small>ПРИВЕТ!</small><h2>Добро пожаловать 👋</h2><p>Расписание уроков, звонки и домашние задания — без поиска по чатам.</p></section>
+<nav class="nav">
+ <button class="tab active" data-tab="schedule">📅 Расписание</button>
+ <button class="tab" data-tab="bells">🔔 Звонки</button>
+ <button class="tab" data-tab="homework">📚 Домашка</button>
+</nav>
+<main>
+<section id="schedule" class="section active">
+ <div class="card"><div class="row"><h3>Расписание уроков</h3><span class="muted" id="daylabel">На неделю</span></div>
+ <label for="day">Выбери день</label><select id="day"><option>Понедельник</option><option>Вторник</option><option>Среда</option><option>Четверг</option><option>Пятница</option></select>
+ <div id="lessons"></div></div>
+</section>
+<section id="bells" class="section">
+ <div class="card"><h3>Расписание звонков</h3><div id="bell-list"></div></div>
+</section>
+<section id="homework" class="section">
+ <div class="card"><div class="row"><h3>Домашние задания</h3><span class="muted" id="task-count"></span></div><div id="tasks"></div></div>
+</section>
+<section class="card" id="admin">
+ <h3>🔐 Редактор класса</h3>
+ <p class="hint">Пока это локальная версия: изменения сохраняются в этом браузере на этом устройстве. Для общей синхронизации между всеми одноклассниками позже подключим бесплатную базу данных и защиту доступа.</p>
+ <label for="adminpass">Код редактора (демо-код: CLASS)</label><input id="adminpass" placeholder="Введи код" autocomplete="off">
+ <button class="primary" id="unlock">Открыть редактор</button>
+ <div id="editor" hidden>
+  <div class="card">
+   <h3>Добавить домашнее задание</h3>
+   <label>Предмет</label><input id="subject" placeholder="Например, математика">
+   <label>Задание</label><input id="description" placeholder="Например, № 125">
+   <label>На какой день</label><select id="taskday"><option>Понедельник</option><option>Вторник</option><option>Среда</option><option>Четверг</option><option>Пятница</option></select>
+   <button class="primary" id="addtask">Добавить задание</button>
+  </div>
+  <div class="card">
+   <h3>Добавить урок в расписание</h3>
+   <label>День</label><select id="lessonday"><option>Понедельник</option><option>Вторник</option><option>Среда</option><option>Четверг</option><option>Пятница</option></select>
+   <div class="formgrid"><div><label>Время</label><input id="lessonTime" placeholder="08:30"></div><div><label>Кабинет</label><input id="room" placeholder="12"></div></div>
+   <label>Предмет</label><input id="lessonName" placeholder="Математика">
+   <button class="primary" id="addlesson">Добавить урок</button>
+  </div>
+  <button class="danger smallbtn" id="reset">Сбросить демо-данные</button>
+ </div>
+</section>
+</main>
+<footer>«Наш класс» · учебный помощник</footer>
+</div>
+<script>
+const days=["Понедельник","Вторник","Среда","Четверг","Пятница"];
+const defaultLessons={
+"Понедельник":[["08:30","Математика","12"],["09:25","Русский язык","8"],["10:20","История","15"]],
+"Вторник":[["08:30","Литература","8"],["09:25","Английский язык","10"],["10:20","Биология","14"]],
+"Среда":[["08:30","География","16"],["09:25","Математика","12"]],
+"Четверг":[["08:30","Физика","17"],["09:25","Русский язык","8"]],
+"Пятница":[["08:30","История","15"],["09:25","Физкультура","спортзал"]]
+};
+const defaultBells=[["1 урок","08:30","09:15"],["2 урок","09:25","10:10"],["3 урок","10:20","11:05"],["4 урок","11:15","12:00"],["5 урок","12:10","12:55"],["6 урок","13:05","13:50"]];
+let lessons=JSON.parse(localStorage.getItem("nk_lessons")||"null")||defaultLessons;
+let tasks=JSON.parse(localStorage.getItem("nk_tasks")||"null")||[
+ {subject:"Математика",description:"№ 125",day:"Понедельник",done:false},
+ {subject:"Русский язык",description:"Упражнение 48",day:"Понедельник",done:false},
+ {subject:"История",description:"Прочитать параграф 12",day:"Вторник",done:false}
+];
+function save(){localStorage.setItem("nk_lessons",JSON.stringify(lessons));localStorage.setItem("nk_tasks",JSON.stringify(tasks))}
+function renderLessons(){let d=document.getElementById("day").value;let arr=lessons[d]||[];document.getElementById("lessons").innerHTML=arr.length?arr.map(x=>`<div class="lesson"><div class="time">${esc(x[0])}</div><div><b>${esc(x[1])}</b><div class="room">Кабинет: ${esc(x[2]||"—")}</div></div></div>`).join(""):'<p class="muted">Уроки пока не добавлены.</p>'}
+function renderBells(){document.getElementById("bell-list").innerHTML=defaultBells.map(x=>`<div class="lesson"><div class="time">${x[0]}</div><div><b>${x[1]} — ${x[2]}</b><div class="room">Время урока</div></div></div>`).join("")}
+function renderTasks(){let d=document.getElementById("taskday").value;let arr=tasks.filter(t=>t.day===d);document.getElementById("tasks").innerHTML=arr.length?arr.map(t=>{let i=tasks.indexOf(t);return `<div class="task ${t.done?'done':''}"><input type="checkbox" data-i="${i}" ${t.done?'checked':''}><div class="tasktext"><b>${esc(t.subject)}</b><div class="muted">${esc(t.description)}</div></div><button class="smallbtn danger" data-del="${i}" aria-label="Удалить">×</button></div>`}).join(""):'<p class="muted">На этот день заданий пока нет.</p>';document.getElementById("task-count").textContent=tasks.filter(t=>!t.done).length+" не выполнено"}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));}));
+document.getElementById("day").addEventListener("change",renderLessons);
+document.getElementById("taskday").addEventListener("change",renderTasks);
+document.getElementById("tasks").addEventListener("change",e=>{if(e.target.matches('input[type=checkbox]')){tasks[+e.target.dataset.i].done=e.target.checked;save();renderTasks()}});
+document.getElementById("tasks").addEventListener("click",e=>{let b=e.target.closest("[data-del]");if(b){tasks.splice(+b.dataset.del,1);save();renderTasks()}});
+document.getElementById("unlock").addEventListener("click",()=>{if(document.getElementById("adminpass").value==="CLASS"){document.getElementById("editor").hidden=false;document.getElementById("unlock").textContent="Редактор открыт"}else alert("Неверный код")});
+document.getElementById("addtask").addEventListener("click",()=>{let s=document.getElementById("subject").value.trim(),d=document.getElementById("description").value.trim(),day=document.getElementById("taskday").value;if(!s||!d){alert("Заполни предмет и задание");return}tasks.push({subject:s,description:d,day,done:false});save();document.getElementById("subject").value="";document.getElementById("description").value="";renderTasks();alert("Задание добавлено")});
+document.getElementById("addlesson").addEventListener("click",()=>{let day=document.getElementById("lessonday").value,time=document.getElementById("lessonTime").value.trim(),name=document.getElementById("lessonName").value.trim(),room=document.getElementById("room").value.trim();if(!time||!name){alert("Укажи время и предмет");return}(lessons[day]||(lessons[day]=[])).push([time,name,room]);lessons[day].sort((a,b)=>a[0].localeCompare(b[0]));save();renderLessons();alert("Урок добавлен")});
+document.getElementById("reset").addEventListener("click",()=>{if(confirm("Сбросить все изменения?")){localStorage.removeItem("nk_lessons");localStorage.removeItem("nk_tasks");location.reload()}});
+renderLessons();renderBells();renderTasks();
+</script>
+</body></html>
